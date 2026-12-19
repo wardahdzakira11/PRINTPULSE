@@ -209,6 +209,26 @@ function chart() {
   }).join("");
 }
 
+// Pemilihan dokumen untuk prototype (belum mengirim file ke server/toko).
+var fileCetak = $("fileCetak");
+var namaFile = $("namaFile");
+if (fileCetak && namaFile) {
+  fileCetak.addEventListener("change", function () {
+    var file = fileCetak.files && fileCetak.files[0];
+    if (!file) {
+      namaFile.textContent = "Belum ada dokumen dipilih.";
+      return;
+    }
+    var allowed = /\.(pdf|doc|docx)$/i.test(file.name);
+    if (!allowed) {
+      fileCetak.value = "";
+      namaFile.textContent = "Format belum didukung. Pilih file PDF, DOC, atau DOCX.";
+      return;
+    }
+    namaFile.textContent = "Dokumen dipilih: " + file.name + " (" + (file.size / 1024 / 1024).toFixed(2) + " MB).";
+  });
+}
+
 (function init() {
   var o = "";
   for (var k in SVC) o += '<option value="' + k + '">' + SVC[k].n + "</option>";
