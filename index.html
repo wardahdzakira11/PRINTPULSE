@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>PRINTPULSE - Cek antrean Fotokopi Fajar Putra</title>
+    <meta
+      name="claude:search"
+      content="Prototipe website PRINTPULSE untuk mahasiswa mengecek antrean Fotokopi Fajar Putra di depan Unpas Tamansari. Ada status antrean langsung, ambil nomor antrean online, hitung perkiraan waktu dan biaya, perencana deadline, pola keramaian per jam, dan mode petugas untuk demo. Mirip aplikasi antrean toko."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <div class="logo">PRINT<i>PULSE</i></div>
+        <small>Fotokopi Fajar Putra, depan Unpas Tamansari</small>
+      </div>
+      <button class="ghost" id="theme" type="button">Mode gelap</button>
+    </header>
+    <main>
+      <section class="card live" aria-live="polite">
+        <div>
+          <div class="mute">Antrean sekarang</div>
+          <div class="big" id="n">0</div>
+          <div id="nl" style="font-weight: 600">orang menunggu</div>
+        </div>
+        <div>
+          <span class="pill" id="pill"
+            ><span class="dot"></span><span id="st"></span
+          ></span>
+          <p id="advice" style="margin: 10px 0 8px"></p>
+          <div class="kv"><span>Perkiraan tunggu</span><b id="wait"></b></div>
+          <div class="kv"><span>Sedang dilayani</span><b id="serving"></b></div>
+          <div class="kv"><span>Diperbarui</span><b id="upd"></b></div>
+        </div>
+      </section>
+
+      <section class="card" id="tiket">
+        <h2>Nomor antrean online</h2>
+        <p class="sub">
+          Ambil nomor dari kos atau kelas, datang saat giliranmu sudah dekat.
+        </p>
+        <div id="tbox"></div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h2>Hitung waktu dan biaya</h2>
+          <p class="sub">Isi pesananmu, kami hitung kapan selesai.</p>
+          <label for="svc">Layanan</label
+          ><select id="svc"></select>
+          <label for="pg">Jumlah lembar</label
+          ><input
+            id="pg"
+            type="number"
+            min="1"
+            value="20"
+            inputmode="numeric"
+          />
+          <div class="res" id="est"></div>
+        </div>
+        <div class="card">
+          <h2>Perencana deadline</h2>
+          <p class="sub">
+            Pakai pesanan di sebelah untuk cek apakah kamu keburu.
+          </p>
+          <label for="dl">Deadline pengumpulan</label
+          ><input id="dl" type="time" value="13:00" />
+          <label for="tr">Waktu ke toko (menit)</label
+          ><input
+            id="tr"
+            type="number"
+            min="0"
+            value="10"
+            inputmode="numeric"
+          />
+          <div class="res" id="plan"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Pola keramaian hari ini</h2>
+        <p class="sub" id="bestsub"></p>
+        <div
+          class="bars"
+          id="bars"
+          role="img"
+          aria-label="Grafik pola keramaian per jam"
+        ></div>
+      </section>
+
+      <section class="card">
+        <h2>Layanan dan harga</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Layanan</th>
+              <th>Harga</th>
+            </tr>
+          </thead>
+          <tbody id="prices"></tbody>
+        </table>
+        <p class="mute" style="margin: 10px 0 0">
+          Jam buka contoh: 08.00 sampai 20.00. Harga dan jam masih contoh untuk
+          prototipe.
+        </p>
+      </section>
+
+      <details class="card">
+        <summary>Mode petugas (khusus demo pengujian)</summary>
+        <p class="sub">
+          Dipakai fasilitator untuk mengubah kondisi antrean saat pengujian.
+          Buka halaman ini di dua tab untuk melihat perubahan langsung.
+        </p>
+        <div class="row">
+          <button type="button" id="next">Panggil nomor berikutnya</button>
+          <button type="button" class="ghost" id="walk">
+            Tambah pelanggan datang langsung
+          </button>
+          <button type="button" class="ghost" id="rush">
+            Simulasikan ramai
+          </button>
+          <button type="button" class="ghost" id="reset">Reset demo</button>
+        </div>
+        <label for="avg"
+          >Rata-rata waktu layanan per orang: <b id="avgv"></b> menit</label
+        >
+        <input id="avg" type="range" min="1" max="10" value="4" />
+      </details>
+    </main>
+    <footer>
+      PRINTPULSE adalah prototipe untuk pengujian pengguna. Data antrean di sini
+      simulasi, tersimpan di browser kamu.
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
