@@ -5,7 +5,7 @@
     <title>PRINTPULSE - Cek antrean Fotokopi Fajar Putra</title>
     <meta
       name="claude:search"
-      content="Prototipe website PRINTPULSE untuk mahasiswa mengecek antrean Fotokopi Fajar Putra di depan Unpas Tamansari. Ada status antrean langsung, ambil nomor antrean online, hitung perkiraan waktu dan biaya, perencana deadline, pola keramaian per jam, dan mode petugas untuk demo. Mirip aplikasi antrean toko."
+      content="Prototipe website PRINTPULSE untuk mahasiswa mengecek antrean Fotokopi Fajar Putra di depan Unpas Tamansari. Ada status antrean langsung, nomor antrean online, rekomendasi jam kunjungan, checklist dokumen, unggah berkas, pilihan spesifikasi cetak, rincian harga, konfirmasi pesanan, konfirmasi pembayaran manual, info layanan dan tombol WhatsApp. Mirip aplikasi pesan cetak dan antrean toko."
     />
     <meta
       name="viewport"
@@ -27,7 +27,14 @@
       <button class="ghost" id="theme" type="button">Mode gelap</button>
     </header>
     <main>
-      <section class="card live" aria-live="polite">
+      <nav class="chips" aria-label="Pintasan halaman">
+        <a class="chip" href="#antrean">Antrean</a>
+        <a class="chip" href="#waktu">Waktu kunjungan</a>
+        <a class="chip" href="#pesan">Pesan cetak</a>
+        <a class="chip" href="#info">Info dan WhatsApp</a>
+      </nav>
+
+      <section class="card live" id="antrean" aria-live="polite">
         <div>
           <div class="mute">Antrean sekarang</div>
           <div class="big" id="n">0</div>
@@ -52,10 +59,190 @@
         <div id="tbox"></div>
       </section>
 
+      <!-- FITUR 1: Rekomendasi waktu kunjungan -->
+      <section class="card" id="waktu">
+        <h2>Rekomendasi waktu kunjungan</h2>
+        <p class="sub" id="slotsub"></p>
+        <div id="slots"></div>
+        <p class="mute" id="slotmsg" style="margin: 10px 0 0" role="status"></p>
+      </section>
+
+      <!-- FITUR 2 sampai 7: alur pesan cetak -->
+      <div id="pesan" class="flow">
+        <h2 class="flowh">Pesan cetak online</h2>
+        <p class="sub">
+          Siapkan berkas, pilih spesifikasi, lihat rincian harga, kirim pesanan,
+          lalu konfirmasi pembayaran. Fotokopi dokumen fisik tetap datang
+          langsung ke toko.
+        </p>
+
+        <fieldset id="draftset" class="plain">
+          <!-- FITUR 2: Checklist -->
+          <section class="card stp" id="s1">
+            <h2><span class="no">1</span>Checklist persiapan dokumen</h2>
+            <p class="sub">Centang yang sudah siap supaya tidak bolak-balik ke toko.</p>
+            <div class="prog" aria-hidden="true"><div id="chkbar"></div></div>
+            <p class="mute" id="chkp" style="margin: 6px 0 4px"></p>
+            <div id="chk"></div>
+          </section>
+
+          <!-- FITUR 3: Unggah dokumen -->
+          <section class="card stp" id="s2">
+            <h2><span class="no">2</span>Unggah dokumen yang akan dicetak</h2>
+            <p class="sub">
+              Format PDF, Word, PowerPoint, JPG, atau PNG. Maksimal 5 berkas,
+              masing-masing 10 MB.
+            </p>
+            <label class="drop" id="drop" for="f-file">
+              <input
+                class="sr"
+                id="f-file"
+                type="file"
+                multiple
+                accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png"
+              />
+              <b>Pilih berkas</b> atau seret ke sini
+            </label>
+            <p class="err" id="uperr" role="alert"></p>
+            <ul class="files" id="flist"></ul>
+            <p class="mute" id="pghint" style="margin: 8px 0 0"></p>
+            <p class="mute" style="margin: 8px 0 0">
+              Catatan prototipe: berkas tidak dikirim ke server. Setelah
+              pesanan dikirim, kirim berkas aslinya lewat WhatsApp toko.
+            </p>
+          </section>
+
+          <!-- FITUR 4: Spesifikasi cetak -->
+          <section class="card stp" id="s3">
+            <h2><span class="no">3</span>Pilihan spesifikasi cetak</h2>
+            <div class="fields">
+              <div>
+                <label for="f-svc">Jenis cetak</label>
+                <select id="f-svc"></select>
+              </div>
+              <div>
+                <label for="f-paper">Ukuran dan kertas</label>
+                <select id="f-paper"></select>
+              </div>
+              <div>
+                <label for="f-pages">Jumlah halaman per salinan</label>
+                <input id="f-pages" type="number" min="1" max="5000" inputmode="numeric" />
+              </div>
+              <div>
+                <label for="f-copies">Jumlah salinan</label>
+                <input id="f-copies" type="number" min="1" max="99" inputmode="numeric" />
+              </div>
+              <div>
+                <label for="f-side">Sisi cetak</label>
+                <select id="f-side">
+                  <option value="1">Satu sisi</option>
+                  <option value="2">Bolak-balik (hemat kertas)</option>
+                </select>
+              </div>
+              <div>
+                <label for="f-bind">Jilid</label>
+                <select id="f-bind"></select>
+              </div>
+            </div>
+          </section>
+
+          <!-- FITUR 5: Rincian harga -->
+          <section class="card stp" id="s4">
+            <h2><span class="no">4</span>Rincian harga</h2>
+            <div id="bill"></div>
+            <div class="res" id="eta"></div>
+            <p class="mute" style="margin: 10px 0 0">
+              Harga masih contoh untuk prototipe.
+            </p>
+          </section>
+
+          <!-- FITUR 6: Konfirmasi pesanan (formulir) -->
+          <section class="card stp" id="o-card">
+            <h2><span class="no">5</span>Konfirmasi pesanan</h2>
+            <p class="sub">
+              Periksa ringkasan, lalu kirim. Kamu otomatis mendapat nomor antrean.
+            </p>
+            <div class="res" id="o-sum"></div>
+            <div class="fields">
+              <div>
+                <label for="o-name">Nama pemesan</label>
+                <input id="o-name" type="text" autocomplete="name" maxlength="60" />
+              </div>
+              <div>
+                <label for="o-wa">Nomor WhatsApp (opsional)</label>
+                <input id="o-wa" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx" maxlength="18" />
+              </div>
+            </div>
+            <label for="o-pick">Rencana datang ke toko</label>
+            <select id="o-pick"></select>
+            <label for="o-note">Catatan untuk petugas (opsional)</label>
+            <textarea id="o-note" rows="2" maxlength="300" placeholder="Contoh: halaman 5 sampai 7 dicetak warna"></textarea>
+            <label class="check">
+              <input type="checkbox" id="o-ok" />
+              <span>Saya sudah memeriksa dokumen dan spesifikasi. Berkas yang sudah dicetak sesuai pesanan tidak dapat dikembalikan.</span>
+            </label>
+            <p class="err" id="o-err" role="alert" hidden></p>
+            <button type="button" id="o-send">Kirim pesanan</button>
+          </section>
+        </fieldset>
+
+        <!-- FITUR 6: Konfirmasi pesanan (setelah dikirim) -->
+        <section class="card stp" id="odone" hidden></section>
+
+        <!-- FITUR 7: Konfirmasi pembayaran manual -->
+        <section class="card stp" id="pay" hidden>
+          <h2><span class="no">6</span>Konfirmasi pembayaran manual</h2>
+          <div class="res" id="p-amt"></div>
+
+          <div id="p-form">
+            <p class="err" id="p-rej" hidden>
+              Bukti bayar sebelumnya belum bisa diverifikasi petugas. Pastikan
+              nominal dan nama sesuai, lalu unggah ulang.
+            </p>
+            <fieldset class="plain methods">
+              <legend>Pilih cara bayar</legend>
+              <label class="check"><input type="radio" name="pm" value="tf" /><span>Transfer bank</span></label>
+              <label class="check"><input type="radio" name="pm" value="qr" /><span>QRIS</span></label>
+              <label class="check"><input type="radio" name="pm" value="cash" /><span>Tunai di kasir</span></label>
+            </fieldset>
+
+            <div class="res" id="pm-tf" hidden>
+              <div class="kv"><span>Bank</span><b id="bk-bank"></b></div>
+              <div class="kv"><span>Nomor rekening</span><b><span id="bk-no"></span> <button type="button" class="ghost sm" data-copy="">Salin</button></b></div>
+              <div class="kv"><span>Atas nama</span><b id="bk-an"></b></div>
+              <div class="mute">Data rekening masih contoh untuk prototipe.</div>
+            </div>
+            <div class="res" id="pm-qr" hidden>
+              <div class="qr" role="img" aria-label="Contoh kotak QRIS">QRIS contoh</div>
+              <div class="mute" style="text-align: center">Di toko nyata, tampilkan gambar QRIS asli di sini.</div>
+            </div>
+            <div class="res" id="pm-cash" hidden>
+              Bayar langsung di kasir saat mengambil pesanan. Petugas mencetak
+              setelah pembayaran diterima.
+            </div>
+
+            <div id="p-proofbox" hidden>
+              <label for="p-proof">Unggah bukti bayar (JPG, PNG, atau PDF)</label>
+              <input id="p-proof" type="file" accept=".jpg,.jpeg,.png,.pdf" />
+              <p class="mute" id="p-pname" style="margin: 6px 0 0"></p>
+              <img id="p-prev" class="prev" alt="Pratinjau bukti bayar" hidden />
+              <p class="mute" style="margin: 6px 0 0">
+                Prototipe: bukti tidak dikirim ke server. Kirim juga lewat
+                WhatsApp:
+                <a href="#" id="p-wa" target="_blank" rel="noopener">buka WhatsApp</a>.
+              </p>
+            </div>
+            <p class="err" id="p-err" role="alert" hidden></p>
+            <div class="row"><button type="button" id="p-send">Saya sudah bayar</button></div>
+          </div>
+          <div id="p-state"></div>
+        </section>
+      </div>
+
       <section class="grid">
         <div class="card">
           <h2>Hitung waktu dan biaya</h2>
-          <p class="sub">Isi pesananmu, kami hitung kapan selesai.</p>
+          <p class="sub">Hitung cepat tanpa memesan, isi jumlah lembarnya.</p>
           <label for="svc">Layanan</label
           ><select id="svc"></select>
           <label for="pg">Jumlah lembar</label
@@ -71,7 +258,8 @@
         <div class="card">
           <h2>Perencana deadline</h2>
           <p class="sub">
-            Pakai pesanan di sebelah untuk cek apakah kamu keburu.
+            Cek apakah kamu keburu. Jam ini juga dipakai untuk rekomendasi
+            waktu kunjungan.
           </p>
           <label for="dl">Deadline pengumpulan</label
           ><input id="dl" type="time" value="13:00" />
@@ -115,6 +303,31 @@
         </p>
       </section>
 
+      <!-- FITUR 8: Informasi layanan dan tombol WhatsApp -->
+      <section class="card" id="info">
+        <h2>Informasi layanan</h2>
+        <p class="sub">Fotokopi Fajar Putra, depan Unpas Tamansari.</p>
+        <div class="grid" style="margin-top: 0">
+          <div>
+            <div class="kv"><span>Status toko</span><b id="openstat"></b></div>
+            <div class="kv"><span>Jam buka (contoh)</span><b>08.00 sampai 20.00</b></div>
+            <div class="kv"><span>Layanan</span><b>Fotokopi, print, jilid</b></div>
+            <div class="kv"><span>Berkas online</span><b>PDF, Word, PPT, JPG, PNG</b></div>
+          </div>
+          <div>
+            <ul class="rules">
+              <li>Pesanan online dicetak setelah pembayaran diverifikasi petugas.</li>
+              <li>Ambil di kasir dan sebutkan kode pesanan atau nomor antrean.</li>
+              <li>Fotokopi dokumen fisik: datang langsung, bisa ambil nomor online.</li>
+              <li>Untuk revisi berkas atau pertanyaan lain, hubungi lewat WhatsApp.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="row">
+          <a class="btn wa" id="wa-main" href="#" target="_blank" rel="noopener">Chat WhatsApp toko</a>
+        </div>
+      </section>
+
       <details class="card">
         <summary>Mode petugas (khusus demo pengujian)</summary>
         <p class="sub">
@@ -135,19 +348,20 @@
           >Rata-rata waktu layanan per orang: <b id="avgv"></b> menit</label
         >
         <input id="avg" type="range" min="1" max="10" value="4" />
+
+        <h3 class="oh">Pesanan online</h3>
+        <p class="sub" id="ofc-info" style="margin-bottom: 8px"></p>
+        <div class="row" style="margin-top: 0">
+          <button type="button" id="o-paid">Konfirmasi pembayaran diterima</button>
+          <button type="button" class="ghost" id="o-rej">Tolak bukti bayar</button>
+          <button type="button" class="ghost" id="o-ready">Tandai siap diambil</button>
+        </div>
       </details>
-      <section class="card" id="pesan-cetak">
-        <h2>Pesan Cetak Online</h2>
-        <p class="sub">Pilih dokumen yang ingin kamu siapkan untuk dicetak.</p>
-        <label for="fileCetak">Pilih dokumen (PDF, DOC, atau DOCX)</label>
-        <input type="file" id="fileCetak" accept=".pdf,.doc,.docx" />
-        <p id="namaFile" class="mute" aria-live="polite">Belum ada dokumen dipilih.</p>
-        <p class="alert">Catatan: ini masih simulasi prototype. File hanya dipilih di perangkatmu dan belum terkirim ke Fotokopi Fajar Putra.</p>
-      </section>
     </main>
     <footer>
-      PRINTPULSE adalah prototipe untuk pengujian pengguna. Data antrean di sini
-      simulasi, tersimpan di browser kamu.
+      PRINTPULSE adalah prototipe untuk pengujian pengguna. Data antrean dan
+      pesanan di sini simulasi, tersimpan di browser kamu. Harga, jam buka,
+      rekening, dan nomor WhatsApp masih contoh.
     </footer>
 
     <script src="script.js"></script>
