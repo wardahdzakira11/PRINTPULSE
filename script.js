@@ -35,7 +35,7 @@ var CHK = [
   ["Jumlah halaman dan salinan sudah dihitung", "Termasuk halaman sampul dan lampiran."],
   ["Jilid sudah diputuskan", "Tanpa jilid, staples, atau spiral. Tanyakan ke dosen kalau belum yakin."],
   ["Ada cadangan berkas", "Simpan juga di flashdisk atau email kalau perlu revisi di toko."],
-  ["Siap membayar", "Transfer atau QRIS dengan bukti bayar, atau tunai di kasir. Ingat jam deadline kamu."],
+  ["Siap membayar", "Transfer atau tunai di kasir. Ingat jam deadline kamu."],
 ];
 var STAT = {
   bayar: "Menunggu pembayaran",
