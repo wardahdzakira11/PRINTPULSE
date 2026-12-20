@@ -5,7 +5,7 @@
     <title>PRINTPULSE - Cek antrean Fotokopi Fajar Putra</title>
     <meta
       name="claude:search"
-      content="Prototipe website PRINTPULSE untuk mahasiswa mengecek antrean Fotokopi Fajar Putra di depan Unpas Tamansari. Ada status antrean langsung, nomor antrean online, rekomendasi jam kunjungan, checklist dokumen, unggah berkas, pilihan spesifikasi cetak, rincian harga, konfirmasi pesanan, konfirmasi pembayaran manual, info layanan dan tombol WhatsApp. Mirip aplikasi pesan cetak dan antrean toko."
+      content="Prototype website PRINTPULSE untuk mahasiswa mengecek antrean Fotokopi Fajar Putra di depan Unpas Tamansari. Ada status antrean langsung, nomor antrean online, rekomendasi jam kunjungan, checklist dokumen, unggah berkas, pilihan spesifikasi cetak, rincian harga, konfirmasi pesanan, konfirmasi pembayaran manual, info layanan dan tombol WhatsApp. Mirip aplikasi pesan cetak dan antrean toko."
     />
     <meta
       name="viewport"
@@ -107,8 +107,6 @@
             <ul class="files" id="flist"></ul>
             <p class="mute" id="pghint" style="margin: 8px 0 0"></p>
             <p class="mute" style="margin: 8px 0 0">
-              Catatan prototipe: berkas tidak dikirim ke server. Setelah
-              pesanan dikirim, kirim berkas aslinya lewat WhatsApp toko.
             </p>
           </section>
 
@@ -152,7 +150,6 @@
             <div id="bill"></div>
             <div class="res" id="eta"></div>
             <p class="mute" style="margin: 10px 0 0">
-              Harga masih contoh untuk prototipe.
             </p>
           </section>
 
@@ -202,7 +199,6 @@
             <fieldset class="plain methods">
               <legend>Pilih cara bayar</legend>
               <label class="check"><input type="radio" name="pm" value="tf" /><span>Transfer bank</span></label>
-              <label class="check"><input type="radio" name="pm" value="qr" /><span>QRIS</span></label>
               <label class="check"><input type="radio" name="pm" value="cash" /><span>Tunai di kasir</span></label>
             </fieldset>
 
@@ -211,10 +207,6 @@
               <div class="kv"><span>Nomor rekening</span><b><span id="bk-no"></span> <button type="button" class="ghost sm" data-copy="">Salin</button></b></div>
               <div class="kv"><span>Atas nama</span><b id="bk-an"></b></div>
               <div class="mute">Data rekening masih contoh untuk prototipe.</div>
-            </div>
-            <div class="res" id="pm-qr" hidden>
-              <div class="qr" role="img" aria-label="Contoh kotak QRIS">QRIS contoh</div>
-              <div class="mute" style="text-align: center">Di toko nyata, tampilkan gambar QRIS asli di sini.</div>
             </div>
             <div class="res" id="pm-cash" hidden>
               Bayar langsung di kasir saat mengambil pesanan. Petugas mencetak
@@ -227,8 +219,6 @@
               <p class="mute" id="p-pname" style="margin: 6px 0 0"></p>
               <img id="p-prev" class="prev" alt="Pratinjau bukti bayar" hidden />
               <p class="mute" style="margin: 6px 0 0">
-                Prototipe: bukti tidak dikirim ke server. Kirim juga lewat
-                WhatsApp:
                 <a href="#" id="p-wa" target="_blank" rel="noopener">buka WhatsApp</a>.
               </p>
             </div>
@@ -298,8 +288,7 @@
           <tbody id="prices"></tbody>
         </table>
         <p class="mute" style="margin: 10px 0 0">
-          Jam buka contoh: 08.00 sampai 20.00. Harga dan jam masih contoh untuk
-          prototipe.
+          Jam buka: 08.00-20.00. 
         </p>
       </section>
 
@@ -359,9 +348,9 @@
       </details>
     </main>
     <footer>
-      PRINTPULSE adalah prototipe untuk pengujian pengguna. Data antrean dan
-      pesanan di sini simulasi, tersimpan di browser kamu. Harga, jam buka,
-      rekening, dan nomor WhatsApp masih contoh.
+      PRINTPULSE adalah website sistem informasi antrean dan layanan Fotokopi Fajar Putra yang dirancang untuk membantu mahasiswa mengetahui kondisi antrean sebelum datang ke tempat fotokopi. 
+      Melalui website ini, pengguna dapat memperoleh informasi antrean sehingga lebih mudah mengatur waktu kunjungan dan proses pencetakan dokumen menjadi lebih nyaman.
+      © 2026 PRINTPULSE – Fotokopi Fajar Putra. All Rights Reserved.prototype untuk pengujian pengguna. Data antrean dan
     </footer>
 
     <script src="script.js"></script>
