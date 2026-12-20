@@ -1,6 +1,6 @@
 # PRINTPULSE
 
-Prototipe website untuk cek antrean dan pesan cetak di Fotokopi Fajar Putra (depan Unpas Tamansari).
+Prototype website untuk cek antrean dan pesan cetak di Fotokopi Fajar Putra (depan Unpas Tamansari).
 
 ## Cara menjalankan
 Buka `index.html` di browser. Tidak perlu server atau instalasi.
@@ -13,7 +13,7 @@ Untuk melihat simulasi dua sisi, buka halaman di dua tab (pelanggan dan Mode pet
 4. Pilihan spesifikasi cetak (jenis, kertas, halaman, salinan, sisi, jilid)
 5. Rincian harga berdasarkan pilihan cetak
 6. Konfirmasi pesanan (kode pesanan dan nomor antrean otomatis)
-7. Konfirmasi pembayaran manual (transfer, QRIS, tunai; unggah bukti; verifikasi di Mode petugas)
+7. Konfirmasi pembayaran manual (transfer, tunai; unggah bukti; verifikasi di Mode petugas)
 8. Informasi layanan dan tombol WhatsApp
 
 ## Yang perlu diganti sebelum dipakai nyata
