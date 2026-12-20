@@ -1,7 +1,7 @@
 /* ============ KONFIGURASI (ganti dengan data asli toko) ============ */
 var CFG = {
-  wa: "6281234567890", // nomor WhatsApp toko, format internasional tanpa tanda +
-  rek: { bank: "BCA", no: "1234567890", an: "Fotokopi Fajar Putra" },
+  wa: "6282160400713", // nomor WhatsApp toko, format internasional tanpa tanda +
+  rek: { bank: "BCA", no: "8080665548", an: "Fotokopi Fajar Putra" },
   buka: 8,
   tutup: 20,
   maxMB: 10,
